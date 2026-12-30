@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+{% if object %}
+    <h2>Update Food Item</h2>
+{% else %}
+    <h2>Add Food Item</h2>
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Save</button>
+
+</form>
+
+<a href="{% url 'menu_list' %}">Cancel</a>
+
+{% endblock %}
